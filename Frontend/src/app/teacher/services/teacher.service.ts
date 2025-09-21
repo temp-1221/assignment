@@ -2,42 +2,37 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { Teacher } from "../models/teacher";
+import { environment } from "../../../environments/environment";
 
 @Injectable({
   providedIn: "root",
 })
 export class TeacherService {
-  private baseUrl = "";
+  private baseUrl = "http://localhost:8081/collegemanagement/teachers";
 
   constructor(private http: HttpClient) {}
 
-  getAllTeachers(): any {
-    // write your logic here
-    return null;
+  getAllTeachers(): Observable<Teacher[]> {
+    return this.http.get<Teacher[]>(this.baseUrl);
   }
 
-  getTeacherById(id: number): any {
-    // write your logic here
-    return null;
+  getTeacherById(id: number): Observable<Teacher> {
+    return this.http.get<Teacher>(`${this.baseUrl}/${id}`);
   }
 
-  createTeacher(teacher: Teacher): any {
-    // write your logic here
-    return null;
+  createTeacher(teacher: Teacher): Observable<Teacher> {
+    return this.http.post<Teacher>(this.baseUrl, teacher);
   }
 
-  updateTeacher(id: number, teacher: Teacher): any {
-    // write your logic here
-    return null;
+  updateTeacher(id: number, teacher: Teacher): Observable<Teacher> {
+    return this.http.put<Teacher>(`${this.baseUrl}/${id}`, teacher);
   }
 
-  deleteTeacher(id: number): any {
-    // write your logic here
-    return null;
+  deleteTeacher(id: number): Observable<null> {
+    return this.http.delete<null>(`${this.baseUrl}/${id}`);
   }
 
-  searchTeachersByName(name: string): any {
-    // write your logic here
-    return null;
+  searchTeachersByName(name: string): Observable<Teacher[]> {
+    return this.http.get<Teacher[]>(`${this.baseUrl}/search?name=${name}`);
   }
 }

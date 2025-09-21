@@ -1,6 +1,7 @@
 package com.collegemanagement.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.collegemanagement.dto.DepartmentDTO;
 import com.collegemanagement.repo.DepartmentRepository;
+import com.collegemanagement.entity.Department;
 
 @Service
 public class DepartmentService {
@@ -22,27 +24,36 @@ public class DepartmentService {
 	}
 
 	public List<DepartmentDTO> getAllDepartments() {
-		return null;
+		return departmentRepository.findAll().stream().map(d -> modelMapper.map(d, DepartmentDTO.class))
+				.collect(Collectors.toList());
 	}
 
 	public DepartmentDTO getDepartmentById(Long id) {
-		return null;
+		Department department = departmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Department not found"));
+		return modelMapper.map(department, DepartmentDTO.class);
 
 	}
 
 	public DepartmentDTO createDepartment(DepartmentDTO departmentDTO) {
-		return null;
+		Department department = modelMapper.map(departmentDTO, Department.class);
+		Department saved = departmentRepository.save(department);
+		return modelMapper.map(saved, DepartmentDTO.class);
 	}
 
 	public DepartmentDTO updateDepartment(Long id, DepartmentDTO departmentDTO) {
-		return null;
+		Department existing = departmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Department not found"));
+		existing.setName(departmentDTO.getName());
+		Department saved = departmentRepository.save(existing);
+		return modelMapper.map(saved, DepartmentDTO.class);
 	}
 
 	public Boolean deleteDepartment(Long id) {
-		return false;
+		departmentRepository.deleteById(id);
+		return true;
 	}
 
 	public List<DepartmentDTO> searchDepartmentsByName(String name) {
-		return null;
+		return departmentRepository.findByNameContainingIgnoreCase(name).stream()
+				.map(d -> modelMapper.map(d, DepartmentDTO.class)).collect(Collectors.toList());
 	}
 }

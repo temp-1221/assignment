@@ -1,1 +1,6 @@
+<form (ngSubmit)="saveDepartment()">
+  <input id="name" name="name" [(ngModel)]="newDepartment.name" required />
+  <div class="name-error" *ngIf="!newDepartment?.name">Name is required</div>
+  <button type="submit">Save</button>
+</form>
 

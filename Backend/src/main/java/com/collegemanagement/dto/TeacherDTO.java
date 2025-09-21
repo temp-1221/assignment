@@ -1,12 +1,17 @@
 package com.collegemanagement.dto;
 
 import java.util.Objects;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 
 public class TeacherDTO {
 	private Long id;
 	
+	@NotNull
+	@Size(min = 3, max = 100)
 	private String name;
 	
+	@NotNull
 	private Long departmentId;
 
 	public Long getId() {

@@ -31,32 +31,32 @@ public class DepartmentController {
 
 	@GetMapping
 	public ResponseEntity<List<DepartmentDTO>> getAllDepartments() {
-		return null;
+		return ResponseEntity.ok(departmentService.getAllDepartments());
 	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<DepartmentDTO> getDepartmentById(@PathVariable Long id) {
-		return null;
+		return ResponseEntity.ok(departmentService.getDepartmentById(id));
 	}
 
 	@PostMapping
 	public ResponseEntity<DepartmentDTO> createDepartment(@Valid @RequestBody DepartmentDTO departmentDTO) {
-		return null;
+		return ResponseEntity.ok(departmentService.createDepartment(departmentDTO));
 	}
 
 	@PutMapping("/{id}")
 	public ResponseEntity<DepartmentDTO> updateDepartment(@PathVariable Long id,
 			@Valid @RequestBody DepartmentDTO departmentDTO) {
-		return null;
+		return ResponseEntity.ok(departmentService.updateDepartment(id, departmentDTO));
 	}
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Boolean> deleteDepartment(@PathVariable Long id) {
-		return null;
+		return ResponseEntity.ok(departmentService.deleteDepartment(id));
 	}
 
 	@GetMapping("/search")
 	public ResponseEntity<List<DepartmentDTO>> searchDepartmentsByName(@RequestParam("name") String name) {
-		return null;
+		return ResponseEntity.ok(departmentService.searchDepartmentsByName(name));
 	}
 }

@@ -1,1 +1,9 @@
+<form (ngSubmit)="createTeacher()">
+  <input name="createName" [(ngModel)]="newTeacherName" required />
+  <div>Name is required</div>
+  <select name="createDepartment" [(ngModel)]="newTeacherDepartment" required>
+    <option *ngFor="let d of departments" [value]="d.id">{{ d.name }}</option>
+  </select>
+  <button type="submit">Create</button>
+</form>
 

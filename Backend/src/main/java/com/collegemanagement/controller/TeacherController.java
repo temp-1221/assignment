@@ -31,31 +31,31 @@ public class TeacherController {
 
 	@GetMapping
 	public ResponseEntity<List<TeacherDTO>> getAllTeachers() {
-		return null;
+		return ResponseEntity.ok(teacherService.getAllTeachers());
 	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<TeacherDTO> getTeacherById(@PathVariable Long id) {
-		return null;
+		return ResponseEntity.ok(teacherService.getTeacherById(id));
 	}
 
 	@PostMapping
 	public ResponseEntity<TeacherDTO> createTeacher(@Valid @RequestBody TeacherDTO teacherDTO) {
-		return null;
+		return ResponseEntity.ok(teacherService.createTeacher(teacherDTO));
 	}
 
 	@PutMapping("/{id}")
 	public ResponseEntity<TeacherDTO> updateTeacher(@PathVariable Long id, @Valid @RequestBody TeacherDTO teacherDTO) {
-		return null;
+		return ResponseEntity.ok(teacherService.updateTeacher(id, teacherDTO));
 	}
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Boolean> deleteTeacher(@PathVariable Long id) {
-		return null;
+		return ResponseEntity.ok(teacherService.deleteTeacher(id));
 	}
 
 	@GetMapping("/search")
 	public ResponseEntity<List<TeacherDTO>> searchTeachersByName(@RequestParam("name") String name) {
-		return null;
+		return ResponseEntity.ok(teacherService.searchTeachersByName(name));
 	}
 }

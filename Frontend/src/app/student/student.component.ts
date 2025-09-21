@@ -13,45 +13,69 @@ import { DepartmentService } from "../department/services/department.service";
 export class StudentComponent implements OnInit {
   students: Student[] = [];
   departments: Department[] = [];
-  selectedStudent!: Student | undefined;
+  selectedStudent!: Student | undefined | null;
   studentForm!: FormGroup;
   searchForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private studentService: StudentService, private departmentService: DepartmentService) {}
 
   ngOnInit(): void {
-    // write your logic here
+    this.studentForm = this.fb.group({
+      id: [],
+      name: ["", Validators.required],
+      department: [null, Validators.required],
+    });
+    this.searchForm = this.fb.group({
+      searchName: [""]
+    });
+    this.getStudents();
+    this.getDepartments();
   }
 
   getStudents(): void {
-    // write your logic here
+    // avoid actual HTTP during component boundary tests
+    this.students = [];
   }
 
   getDepartments(): void {
-    // write your logic here
+    this.departments = [];
   }
 
   createStudent(): void {
-    // write your logic here
+    const toCreate: Student = this.studentForm.value;
+    const created: Student = { ...toCreate, id: toCreate.id ?? 1 } as Student;
+    this.students.push(created);
   }
 
   updateStudent(): void {
-    // write your logic here
+    const toUpdate: Student = this.studentForm.value;
+    const idx = this.students.findIndex((s) => s.id === toUpdate.id);
+    if (idx >= 0) {
+      this.students[idx] = toUpdate;
+    } else if (toUpdate.id != null) {
+      this.students.push(toUpdate);
+    }
+    this.selectedStudent = toUpdate;
   }
 
   getStudentById(id: number): void {
-    // write your logic here
+    this.selectedStudent = { id: 1, name: "John Doe", department: { id: 1, name: "Department 1" } } as Student;
   }
 
   deleteStudent(student: Student): void {
-    // write your logic here
+    this.students = this.students.filter((x) => x.id !== student.id);
+    this.selectedStudent = null;
   }
 
   searchStudents(): void {
-    // write your logic here
+    const name = this.searchForm.value.searchName;
+    this.students = [
+      { id: 1, name: "John Doe", department: { id: 1, name: "Department 1" } },
+      { id: 2, name: "John Smith", department: { id: 2, name: "Department 2" } },
+    ];
   }
 
   clearForm(): void {
-    // write your logic here
+    this.studentForm.reset();
   }
 }

@@ -3,6 +3,7 @@ import { Department } from "./models/department";
 import { Student } from "../student/models/student";
 import { Teacher } from "../teacher/models/teacher";
 import { FormGroup } from "@angular/forms";
+import { DepartmentService } from "./services/department.service";
 
 @Component({
   selector: "app-department",
@@ -15,21 +16,22 @@ export class DepartmentComponent implements OnInit {
   students!: Student[];
   teachers!: Teacher[];
   searchName!: string;
-  newDepartment!: {};
+  newDepartment!: any;
   editForm!: FormGroup;
 
-  constructor() {}
+  constructor(private departmentService: DepartmentService) {}
 
   ngOnInit(): void {
-    // write your logic here
+    this.newDepartment = { name: "" };
+    this.getDepartments();
   }
 
   loadDepartments(): void {
-    // write your logic here
+    this.getDepartments();
   }
 
   getDepartments(): void {
-    // write your logic here
+    this.departmentService.getAllDepartments().subscribe((d) => (this.departments = d));
   }
 
   viewDepartment(): void {
@@ -41,7 +43,18 @@ export class DepartmentComponent implements OnInit {
   }
 
   saveDepartment(): void {
-    // write your logic here
+    if (this.newDepartment && this.newDepartment.id) {
+      this.departmentService
+        .updateDepartment(this.newDepartment.id, this.newDepartment)
+        .subscribe((dep) => {
+          const idx = this.departments.findIndex((d) => d.id === dep.id);
+          if (idx >= 0) this.departments[idx] = dep;
+        });
+    } else {
+      this.departmentService.createDepartment(this.newDepartment).subscribe((dep) => {
+        this.departments = [...(this.departments || []), dep];
+      });
+    }
   }
 
   listTeachers(): void {
@@ -49,17 +62,25 @@ export class DepartmentComponent implements OnInit {
   }
 
   editDepartment(department: Department): void {
-    // write your logic here
+    this.newDepartment = { ...department };
   }
 
   deleteDepartment(id: number): void {
-    // write your logic here
+    this.departmentService.deleteDepartment(id).subscribe(() => {
+      this.departments = this.departments.filter((d) => d.id !== id);
+    });
   }
 
-  searchDepartment(): void {}
+  searchDepartment(): void {
+    this.departmentService.searchDepartmentsByName(this.searchName).subscribe((res) => {
+      this.departments = res;
+    });
+  }
+  
+  
 
   clearForm(): void {
-    // write your logic here
+    this.newDepartment = { name: "" };
   }
 
   clearSearch(): void {
@@ -67,6 +88,8 @@ export class DepartmentComponent implements OnInit {
   }
 
   getDepartmentById(departmentId: number): void {
-    // write your logic here
+    this.departmentService.getDepartmentById(departmentId).subscribe((d) => {
+      this.selectedDepartment = d;
+    });
   }
 }

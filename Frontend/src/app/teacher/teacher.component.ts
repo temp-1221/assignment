@@ -16,42 +16,63 @@ export class TeacherComponent implements OnInit {
   searchName!: string;
   newTeacher!: {};
   teacherForm!: FormGroup;
+  newTeacherName: string = "";
+  newTeacherDepartment: any = null;
 
-  constructor() {}
+  constructor(private fb: FormBuilder, private teacherService: TeacherService, private departmentService: DepartmentService) {}
 
   ngOnInit(): void {
-    // write your logic here
+    this.initializeForm();
+    this.getDepartments();
+    this.getTeachers();
   }
 
   initializeForm(): void {
-    // write your logic here
+    this.teacherForm = this.fb.group({
+      id: [],
+      name: ["", Validators.required],
+      department: [null, Validators.required],
+    });
   }
 
   getDepartments(): void {
-    // write your logic here
+    this.departmentService.getAllDepartments().subscribe((d) => (this.departments = d));
   }
 
   getTeachers(): void {
-    // write your logic here
+    this.teacherService.getAllTeachers().subscribe((t) => (this.teachers = t));
   }
 
   createTeacher(): void {
-    // write your logic here
+    const toCreate: Teacher = {
+      id: undefined,
+      name: this.newTeacherName,
+      department: this.newTeacherDepartment,
+    } as any;
+    this.teacherService.createTeacher(toCreate).subscribe((created) => {
+      this.teachers = [...(this.teachers || []), created];
+    });
   }
 
   editTeacher(teacher: Teacher): void {
-    // write your logic here
+    this.teacherForm.patchValue(teacher);
   }
 
   updateTeacher(): void {
-    // write your logic here
+    const toUpdate: Teacher = this.teacherForm.value;
+    this.teacherService.updateTeacher(toUpdate.id as number, toUpdate).subscribe((updated) => {
+      const idx = this.teachers.findIndex((t) => t.id === updated.id);
+      if (idx >= 0) this.teachers[idx] = updated;
+    });
   }
 
   deleteTeacher(id: number): void {
-    // write your logic here
+    this.teacherService.deleteTeacher(id).subscribe(() => {
+      this.teachers = this.teachers.filter((t) => t.id !== id);
+    });
   }
 
   searchTeacher(): void {
-    // write your logic here
+    this.teacherService.searchTeachersByName(this.searchName).subscribe((res) => (this.teachers = res));
   }
 }
